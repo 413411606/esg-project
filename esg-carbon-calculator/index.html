@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <!-- 設定網頁編碼為 UTF-8，確保中文能正常顯示 -->
+    <meta charset="UTF-8">
+    <!-- 設定響應式網頁（RWD），讓頁面能適應不同螢幕尺寸（如手機、平板） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 網頁標題，會顯示在瀏覽器的分頁標籤上 -->
+    <title>ESG 碳排放計算器</title>
+    <!-- 引入我們自定義的 CSS 樣式表檔案 -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- 引入 Chart.js 圖表庫，用來繪製「各範疇佔比圖表」（圓餅圖） -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入 Google Fonts 的 Inter 字體，提供更現代、美觀的文字排版 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round"></div>
+            <span class="theme-text">深色模式</span>
+        </label>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>ESG 碳排放計算器</h1>
+            <p>快速評估企業溫室氣體排放量</p>
+        </header>
+
+        <main>
+            <form id="calculator-form">
+                <!-- Company Info -->
+                <section class="card">
+                    <h2>公司基本資訊</h2>
+                    <div class="input-group">
+                        <label for="companyName">公司名稱</label>
+                        <input type="text" id="companyName" required placeholder="輸入公司名稱">
+                    </div>
+                    <div class="input-group">
+                        <label for="industry">所屬產業</label>
+                        <select id="industry" required>
+                            <option value="">請選擇</option>
+                            <option value="manufacturing">製造業</option>
+                            <option value="technology">科技業</option>
+                            <option value="services">服務業</option>
+                            <option value="finance">金融業</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="employees">員工人數</label>
+                        <input type="number" id="employees" required min="1" placeholder="輸入員工人數">
+                    </div>
+                </section>
+
+                <!-- Scope 1 -->
+                <section class="card">
+                    <h2>範疇一：直接溫室氣體排放 (Scope 1)</h2>
+                    <p class="description">公司擁有或控制的排放源 (如車隊、工廠燃燒)</p>
+                    <div class="input-group">
+                        <label for="fleet">車隊燃油消耗 (公升/年)</label>
+                        <input type="number" id="fleet" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="factory">工廠燃料/製程消耗 (天然氣 立方公尺/年)</label>
+                        <input type="number" id="factory" min="0" value="0">
+                    </div>
+                </section>
+
+                <!-- Scope 2 -->
+                <section class="card">
+                    <h2>範疇二：能源間接排放 (Scope 2)</h2>
+                    <p class="description">外購電力、水資源等的間接排放</p>
+                    <div class="input-group">
+                        <label for="electricity">用電量 (度 kWh/年)</label>
+                        <input type="number" id="electricity" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="water">用水量 (度/年)</label>
+                        <input type="number" id="water" min="0" value="0">
+                    </div>
+                </section>
+
+                <!-- Scope 3 -->
+                <section class="card">
+                    <h2>範疇三：其他間接排放 (Scope 3)</h2>
+                    <p class="description">價值鏈中產生的其他間接排放</p>
+                    <div class="input-group">
+                        <label for="businessTravel">商務旅行 (公里/年)</label>
+                        <input type="number" id="businessTravel" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="commute">員工通勤 (公里/年)</label>
+                        <input type="number" id="commute" min="0" value="0">
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-primary">計算碳排放</button>
+            </form>
+
+            <!-- Results Section -->
+            <section id="results" class="card hidden">
+                <h2>ESG 碳排報告</h2>
+                
+                <div class="summary-cards">
+                    <div class="summary-card total">
+                        <h3>總碳排放量</h3>
+                        <p><span id="totalEmissions">0</span> <span class="unit">噸 CO2e</span></p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>人均碳排放</h3>
+                        <p><span id="perCapitaEmissions">0</span> <span class="unit">噸 CO2e/人</span></p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="emissionsChart"></canvas>
+                </div>
+
+                <div class="report-text" id="reportText">
+                    <!-- Report generated by JS -->
+                </div>
+                
+                <button type="button" class="btn-secondary" id="resetBtn">重新計算</button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
